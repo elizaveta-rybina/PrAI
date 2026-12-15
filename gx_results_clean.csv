@@ -1,0 +1,26 @@
+правило,колонка,OK,"нарушено, строк","нарушено, %",наблюдаемое значение,почему правило (EDA)
+table columns to match set,—,True,,,"['DOLocationID', 'PULocationID', 'RatecodeID', 'VendorID', 'airport_fee', 'congestion_surcharge', 'duration_min', 'extra', 'fare_amount', 'improvement_surcharge', 'is_long', 'mta_tax', 'passenger_count', 'payment_type', 'pickup_ym', 'store_and_fwd_flag', 'tip_amount', 'tolls_amount', 'total_amount', 'tpep_dropoff_datetime', 'tpep_pickup_datetime', 'trip_distance']","Схема: все признаки, нужные модели, присутствуют"
+table row count to be between,—,True,,,186776,Объём: пустая или аномально большая выгрузка — признак сбоя пайплайна
+compound columns to be unique,"['VendorID', 'tpep_pickup_datetime', 'tpep_dropoff_datetime', 'PULocationID', 'DOLocationID', 'fare_amount']",True,0.0,0.0,,Дубликаты: одна и та же поездка не должна повторяться
+column values to not be null,tpep_pickup_datetime,True,0.0,0.0,,"Полнота: tpep_pickup_datetime — ключевой признак/ключ, пропуски недопустимы"
+column values to not be null,tpep_dropoff_datetime,True,0.0,0.0,,"Полнота: tpep_dropoff_datetime — ключевой признак/ключ, пропуски недопустимы"
+column values to not be null,PULocationID,True,0.0,0.0,,"Полнота: PULocationID — ключевой признак/ключ, пропуски недопустимы"
+column values to be between,PULocationID,True,0.0,0.0,,Справочник зон TLC: 1–265
+column values to not be null,DOLocationID,True,0.0,0.0,,"Полнота: DOLocationID — ключевой признак/ключ, пропуски недопустимы"
+column values to be between,DOLocationID,True,0.0,0.0,,Справочник зон TLC: 1–265
+column values to not be null,trip_distance,True,0.0,0.0,,"Полнота: trip_distance — ключевой признак/ключ, пропуски недопустимы"
+column values to be between,trip_distance,True,0.0,0.0,,Выбросы: расстояние > 0 и разумный потолок (тяжёлый правый хвост)
+column values to not be null,fare_amount,True,0.0,0.0,,"Полнота: fare_amount — ключевой признак/ключ, пропуски недопустимы"
+column values to be between,fare_amount,True,0.0,0.0,,Выбросы: минимальный тариф $2.5; отрицательные/гигантские суммы — ошибки
+column values to not be null,total_amount,True,0.0,0.0,,"Полнота: total_amount — ключевой признак/ключ, пропуски недопустимы"
+column values to be between,total_amount,True,0.0,0.0,,Выбросы: итоговая сумма должна быть положительной
+column values to not be null,passenger_count,True,0.0,0.0,,"Полнота: passenger_count — ключевой признак/ключ, пропуски недопустимы"
+column values to be between,passenger_count,True,0.0,0.0,,Выбросы: в такси 1–6 пассажиров; 0 и 7+ — ошибки ввода
+column values to not be null,RatecodeID,True,0.0,0.0,,"Полнота: RatecodeID — ключевой признак/ключ, пропуски недопустимы"
+column values to be in set,RatecodeID,True,0.0,0.0,,"Категории: код 99 и прочее — «неизвестно», в модель не берём"
+column values to be between,duration_min,True,0.0,0.0,,Выбросы/целостность: отрицательная или многочасовая длительность — не поездка
+column values to be between,pickup_ym,True,0.0,0.0,,Исторический срез: только январь 2023 (в сырье встречаются «чужие» даты)
+column values to be in set,VendorID,True,0.0,0.0,,Категории: допустимые вендоры
+column values to be in set,payment_type,True,0.0,0.0,,Категории: 0 не определён в словаре TLC
+column values to be in set,is_long,True,0.0,0.0,,Таргет бинарный
+column mean to be between,is_long,True,,,0.08105431104638712,"Дисбаланс: доля положительного класса (длительных поездок) должна оставаться в диапазоне, установленном EDA; выход за него = дрейф/сбой разметки"

@@ -1,0 +1,245 @@
+[
+  {
+    "type": "ExpectTableColumnsToMatchSet",
+    "kwargs": {
+      "column_set": [
+        "VendorID",
+        "tpep_pickup_datetime",
+        "tpep_dropoff_datetime",
+        "passenger_count",
+        "trip_distance",
+        "RatecodeID",
+        "store_and_fwd_flag",
+        "PULocationID",
+        "DOLocationID",
+        "payment_type",
+        "fare_amount",
+        "tip_amount",
+        "total_amount",
+        "duration_min",
+        "is_long",
+        "pickup_ym"
+      ],
+      "exact_match": false
+    },
+    "why": "Схема: все признаки, нужные модели, присутствуют"
+  },
+  {
+    "type": "ExpectTableRowCountToBeBetween",
+    "kwargs": {
+      "min_value": 50000,
+      "max_value": 5000000
+    },
+    "why": "Объём: пустая или аномально большая выгрузка — признак сбоя пайплайна"
+  },
+  {
+    "type": "ExpectColumnValuesToNotBeNull",
+    "kwargs": {
+      "column": "tpep_pickup_datetime"
+    },
+    "why": "Полнота: tpep_pickup_datetime — ключевой признак/ключ, пропуски недопустимы"
+  },
+  {
+    "type": "ExpectColumnValuesToNotBeNull",
+    "kwargs": {
+      "column": "tpep_dropoff_datetime"
+    },
+    "why": "Полнота: tpep_dropoff_datetime — ключевой признак/ключ, пропуски недопустимы"
+  },
+  {
+    "type": "ExpectColumnValuesToNotBeNull",
+    "kwargs": {
+      "column": "PULocationID"
+    },
+    "why": "Полнота: PULocationID — ключевой признак/ключ, пропуски недопустимы"
+  },
+  {
+    "type": "ExpectColumnValuesToNotBeNull",
+    "kwargs": {
+      "column": "DOLocationID"
+    },
+    "why": "Полнота: DOLocationID — ключевой признак/ключ, пропуски недопустимы"
+  },
+  {
+    "type": "ExpectColumnValuesToNotBeNull",
+    "kwargs": {
+      "column": "trip_distance"
+    },
+    "why": "Полнота: trip_distance — ключевой признак/ключ, пропуски недопустимы"
+  },
+  {
+    "type": "ExpectColumnValuesToNotBeNull",
+    "kwargs": {
+      "column": "fare_amount"
+    },
+    "why": "Полнота: fare_amount — ключевой признак/ключ, пропуски недопустимы"
+  },
+  {
+    "type": "ExpectColumnValuesToNotBeNull",
+    "kwargs": {
+      "column": "total_amount"
+    },
+    "why": "Полнота: total_amount — ключевой признак/ключ, пропуски недопустимы"
+  },
+  {
+    "type": "ExpectColumnValuesToNotBeNull",
+    "kwargs": {
+      "column": "passenger_count"
+    },
+    "why": "Полнота: passenger_count — ключевой признак/ключ, пропуски недопустимы"
+  },
+  {
+    "type": "ExpectColumnValuesToNotBeNull",
+    "kwargs": {
+      "column": "RatecodeID"
+    },
+    "why": "Полнота: RatecodeID — ключевой признак/ключ, пропуски недопустимы"
+  },
+  {
+    "type": "ExpectColumnValuesToBeBetween",
+    "kwargs": {
+      "column": "passenger_count",
+      "min_value": 1,
+      "max_value": 6
+    },
+    "why": "Выбросы: в такси 1–6 пассажиров; 0 и 7+ — ошибки ввода"
+  },
+  {
+    "type": "ExpectColumnValuesToBeBetween",
+    "kwargs": {
+      "column": "trip_distance",
+      "min_value": 0.01,
+      "max_value": 100
+    },
+    "why": "Выбросы: расстояние > 0 и разумный потолок (тяжёлый правый хвост)"
+  },
+  {
+    "type": "ExpectColumnValuesToBeBetween",
+    "kwargs": {
+      "column": "fare_amount",
+      "min_value": 2.5,
+      "max_value": 500
+    },
+    "why": "Выбросы: минимальный тариф $2.5; отрицательные/гигантские суммы — ошибки"
+  },
+  {
+    "type": "ExpectColumnValuesToBeBetween",
+    "kwargs": {
+      "column": "total_amount",
+      "min_value": 0.01,
+      "max_value": 600
+    },
+    "why": "Выбросы: итоговая сумма должна быть положительной"
+  },
+  {
+    "type": "ExpectColumnValuesToBeBetween",
+    "kwargs": {
+      "column": "duration_min",
+      "min_value": 1,
+      "max_value": 180
+    },
+    "why": "Выбросы/целостность: отрицательная или многочасовая длительность — не поездка"
+  },
+  {
+    "type": "ExpectColumnValuesToBeBetween",
+    "kwargs": {
+      "column": "PULocationID",
+      "min_value": 1,
+      "max_value": 265
+    },
+    "why": "Справочник зон TLC: 1–265"
+  },
+  {
+    "type": "ExpectColumnValuesToBeBetween",
+    "kwargs": {
+      "column": "DOLocationID",
+      "min_value": 1,
+      "max_value": 265
+    },
+    "why": "Справочник зон TLC: 1–265"
+  },
+  {
+    "type": "ExpectColumnValuesToBeBetween",
+    "kwargs": {
+      "column": "pickup_ym",
+      "min_value": 202301,
+      "max_value": 202301
+    },
+    "why": "Исторический срез: только январь 2023 (в сырье встречаются «чужие» даты)"
+  },
+  {
+    "type": "ExpectColumnValuesToBeInSet",
+    "kwargs": {
+      "column": "VendorID",
+      "value_set": [
+        1,
+        2
+      ]
+    },
+    "why": "Категории: допустимые вендоры"
+  },
+  {
+    "type": "ExpectColumnValuesToBeInSet",
+    "kwargs": {
+      "column": "RatecodeID",
+      "value_set": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "why": "Категории: код 99 и прочее — «неизвестно», в модель не берём"
+  },
+  {
+    "type": "ExpectColumnValuesToBeInSet",
+    "kwargs": {
+      "column": "payment_type",
+      "value_set": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "why": "Категории: 0 не определён в словаре TLC"
+  },
+  {
+    "type": "ExpectCompoundColumnsToBeUnique",
+    "kwargs": {
+      "column_list": [
+        "VendorID",
+        "tpep_pickup_datetime",
+        "tpep_dropoff_datetime",
+        "PULocationID",
+        "DOLocationID",
+        "fare_amount"
+      ]
+    },
+    "why": "Дубликаты: одна и та же поездка не должна повторяться"
+  },
+  {
+    "type": "ExpectColumnValuesToBeInSet",
+    "kwargs": {
+      "column": "is_long",
+      "value_set": [
+        0,
+        1
+      ]
+    },
+    "why": "Таргет бинарный"
+  },
+  {
+    "type": "ExpectColumnMeanToBeBetween",
+    "kwargs": {
+      "column": "is_long",
+      "min_value": 0.02,
+      "max_value": 0.3
+    },
+    "why": "Дисбаланс: доля положительного класса (длительных поездок) должна оставаться в диапазоне, установленном EDA; выход за него = дрейф/сбой разметки"
+  }
+]

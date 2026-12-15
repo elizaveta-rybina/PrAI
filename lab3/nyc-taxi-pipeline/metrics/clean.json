@@ -1,0 +1,17 @@
+{
+  "rows_in": 200000,
+  "rows_out": 186776,
+  "removed_pct": 6.612,
+  "removed_by_rule": {
+    "duplicates": 0,
+    "nulls_in_key_columns": 4598,
+    "pickup_outside_month": 5,
+    "duration_out_of_range": 2394,
+    "passengers_out_of_range": 3163,
+    "distance_out_of_range": 1018,
+    "fare_out_of_range": 1329,
+    "total_out_of_range": 0,
+    "invalid_categories": 717,
+    "zone_out_of_range": 0
+  }
+}

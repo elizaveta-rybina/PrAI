@@ -1,0 +1,184 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: python -m src.download
+    deps:
+    - path: src/config.py
+      hash: md5
+      md5: a4b9eb05c3c151974112366683b9be65
+      size: 1110
+    - path: src/download.py
+      hash: md5
+      md5: bae11efcaf8395184bdec9408fd75acb
+      size: 2024
+    - path: src/io_utils.py
+      hash: md5
+      md5: 1becd4be506dc81f12eaa29552b10e2f
+      size: 937
+    params:
+      params.yaml:
+        data.sample_n: 200000
+        data.seed: 42
+        data.url: 
+          https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2023-01.parquet
+    outs:
+    - path: data/raw/taxi.parquet
+      hash: md5
+      md5: 60f13013db9841d519d6221c9ebce35a
+      size: 5557964
+  clean:
+    cmd: python -m src.clean
+    deps:
+    - path: data/raw/taxi.parquet
+      hash: md5
+      md5: 60f13013db9841d519d6221c9ebce35a
+      size: 5557964
+    - path: src/clean.py
+      hash: md5
+      md5: e6a1ac1181b9d1437acfb1c0cfd19e3f
+      size: 4196
+    - path: src/config.py
+      hash: md5
+      md5: a4b9eb05c3c151974112366683b9be65
+      size: 1110
+    - path: src/io_utils.py
+      hash: md5
+      md5: 1becd4be506dc81f12eaa29552b10e2f
+      size: 937
+    params:
+      params.yaml:
+        clean:
+          year_month: 202301
+          min_fare: 2.5
+          max_fare: 500
+          min_total: 0.01
+          max_total: 600
+          min_distance: 0.01
+          max_distance: 100
+          min_duration_min: 1
+          max_duration_min: 180
+          min_passengers: 1
+          max_passengers: 6
+          zone_min: 1
+          zone_max: 265
+          valid_vendors:
+          - 1
+          - 2
+          valid_ratecodes:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          valid_payment_types:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+    outs:
+    - path: data/interim/taxi_clean.parquet
+      hash: md5
+      md5: 18a33c4032ceebdc2c7beaa3edd4647e
+      size: 5366798
+    - path: metrics/clean.json
+      hash: md5
+      md5: a6e525b42d074410a09f9cbaed09bda8
+      size: 408
+  features:
+    cmd: python -m src.features
+    deps:
+    - path: data/interim/taxi_clean.parquet
+      hash: md5
+      md5: 18a33c4032ceebdc2c7beaa3edd4647e
+      size: 5366798
+    - path: src/config.py
+      hash: md5
+      md5: a4b9eb05c3c151974112366683b9be65
+      size: 1110
+    - path: src/features.py
+      hash: md5
+      md5: f8ad5cd002dc3f5c5f3bbe4981258e7c
+      size: 2598
+    - path: src/io_utils.py
+      hash: md5
+      md5: 1becd4be506dc81f12eaa29552b10e2f
+      size: 937
+    params:
+      params.yaml:
+        features:
+          long_threshold_min: 30
+    outs:
+    - path: data/processed/dataset.parquet
+      hash: md5
+      md5: 552d7dbb7defa211a550cc4b865e11c6
+      size: 1020326
+    - path: metrics/features.json
+      hash: md5
+      md5: ede39354311a5ca6b34ca135bb5b9324
+      size: 90
+  validate:
+    cmd: python -m src.validate
+    deps:
+    - path: data/processed/dataset.parquet
+      hash: md5
+      md5: 552d7dbb7defa211a550cc4b865e11c6
+      size: 1020326
+    - path: src/config.py
+      hash: md5
+      md5: a4b9eb05c3c151974112366683b9be65
+      size: 1110
+    - path: src/features.py
+      hash: md5
+      md5: f8ad5cd002dc3f5c5f3bbe4981258e7c
+      size: 2598
+    - path: src/validate.py
+      hash: md5
+      md5: 2b52d1da57221e10f3a96be0f931f796
+      size: 4242
+    params:
+      params.yaml:
+        clean:
+          year_month: 202301
+          min_fare: 2.5
+          max_fare: 500
+          min_total: 0.01
+          max_total: 600
+          min_distance: 0.01
+          max_distance: 100
+          min_duration_min: 1
+          max_duration_min: 180
+          min_passengers: 1
+          max_passengers: 6
+          zone_min: 1
+          zone_max: 265
+          valid_vendors:
+          - 1
+          - 2
+          valid_ratecodes:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          valid_payment_types:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+        features:
+          long_threshold_min: 30
+        validate:
+          min_rows: 50000
+          min_pos_rate: 0.02
+          max_pos_rate: 0.3
+    outs:
+    - path: metrics/validation.json
+      hash: md5
+      md5: 5251b65eee407b82413b146c53b52988
+      size: 54
